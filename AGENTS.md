@@ -31,10 +31,16 @@ Structure each game around how it is played. There is no fixed page set: Pokémo
 Requires Node.js 20+. From the project root:
 
 - `npm install`
-- `npm run dev` → open http://localhost:4321
+- `npm run dev` → open http://localhost:4321/gaming-central/
 - `npm run build` → must finish without errors; then `npm run preview` to check the built site.
 
 There is no test suite. Verify changes by building and viewing the changed pages, including at a phone width (~390px).
+
+## Links and deployment
+
+The site is served from a sub-path (`base: "/gaming-central"` in `astro.config.mjs`). Write internal links as root-relative paths without the base, e.g. `[Matchups](/pokemon-unbound/matchups/)` or `<LinkCard href="/pokemon-unbound/" />`; `src/plugins/rehype-base-links.mjs` adds the base at build time. In components, wrap paths from data files with `withBase()` from `src/utils/with-base.ts`.
+
+Pushing to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml`.
 
 ## Content accuracy
 

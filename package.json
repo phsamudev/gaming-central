@@ -10,9 +10,11 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
     "@astrojs/starlight": "^0.43.2",
     "astro": "^7.4.14",
     "sharp": "^0.35.6",
-    "starlight-sidebar-topics": "^0.9.0"
+    "starlight-sidebar-topics": "^0.9.0",
+    "unist-util-visit": "^5.2.0"
   }
 }

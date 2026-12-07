@@ -2,6 +2,7 @@
 // Compact roster: name, typing, and how to get each member. Links to the Team page.
 import Type from "./Type.astro";
 import type { Member } from "../../data/pokemon-unbound";
+import { withBase } from "../../utils/with-base";
 interface Props { team: Member[]; teamPage: string; }
 const { team, teamPage } = Astro.props;
 ---
@@ -11,7 +12,7 @@ const { team, teamPage } = Astro.props;
     <tbody>
       {team.map((m) => (
         <tr>
-          <th scope="row"><a href={`${teamPage}#${m.id}`}>{m.name}</a></th>
+          <th scope="row"><a href={withBase(`${teamPage}#${m.id}`)}>{m.name}</a></th>
           <td><span class="type-row">{m.types.map((t) => <Type t={t} />)}</span></td>
           <td>{m.obtain}</td>
         </tr>

@@ -2,8 +2,15 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import starlightSidebarTopics from "starlight-sidebar-topics";
+import rehypeBaseLinks from "./src/plugins/rehype-base-links.mjs";
+
+// Served by GitHub Pages at https://phsamudev.github.io/gaming-central/
+const base = "/gaming-central";
 
 export default defineConfig({
+  site: "https://phsamudev.github.io",
+  base,
+  markdown: { rehypePlugins: [[rehypeBaseLinks, { base }]] },
   integrations: [
     starlight({
       title: "Gaming Central",
