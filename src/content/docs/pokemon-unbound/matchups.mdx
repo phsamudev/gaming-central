@@ -1,0 +1,20 @@
+---
+title: Type matchups
+description: How each attack type hits the team, in normal and inverse battles.
+tableOfContents: false
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import Matchups from "../../../components/pokemon/Matchups.astro";
+import { team } from "../../../data/pokemon-unbound";
+
+Based on typing alone. Abilities, held items and field effects can change the result. A red edge marks attack types that hit two or more teammates super effectively with no safe switch-in.
+
+<Tabs>
+  <TabItem label="Normal battles">
+    <Matchups team={team} />
+  </TabItem>
+  <TabItem label="Inverse (Mel's gym)">
+    <Matchups team={team} inverse />
+  </TabItem>
+</Tabs>

@@ -1,0 +1,41 @@
+---
+// A checklist item whose state is remembered in this browser.
+// Usage in MDX: <Check id="tm017-protect">Buy **TM017 Protect** …</Check>
+// Ids must be unique within a game; the game is the first URL segment.
+interface Props { id: string; }
+const { id } = Astro.props;
+---
+<label class="check">
+  <input type="checkbox" data-check={id} />
+  <span class="check-body"><slot /></span>
+</label>
+
+<script>
+  const game = location.pathname.split("/").filter(Boolean)[0] ?? "site";
+  const keyFor = (id: string) => `gc:${game}:${id}`;
+  const boxes = () => [...document.querySelectorAll<HTMLInputElement>("input[data-check]")];
+
+  function announce() {
+    document.dispatchEvent(new CustomEvent("checklist-change"));
+  }
+
+  for (const box of boxes()) {
+    try { box.checked = localStorage.getItem(keyFor(box.dataset.check!)) === "1"; } catch { /* storage blocked */ }
+    box.addEventListener("change", () => {
+      try {
+        if (box.checked) localStorage.setItem(keyFor(box.dataset.check!), "1");
+        else localStorage.removeItem(keyFor(box.dataset.check!));
+      } catch { /* storage blocked */ }
+      announce();
+    });
+  }
+
+  document.addEventListener("checklist-reset", () => {
+    for (const box of boxes()) {
+      box.checked = false;
+      try { localStorage.removeItem(keyFor(box.dataset.check!)); } catch { /* storage blocked */ }
+    }
+    announce();
+  });
+  announce();
+</script>

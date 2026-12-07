@@ -1,0 +1,33 @@
+---
+title: Pokémon Unbound
+description: Overview of the Difficult run and the chosen story team.
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import TeamTable from "../../../components/pokemon/TeamTable.astro";
+import { team } from "../../../data/pokemon-unbound";
+
+**Battle difficulty: Difficult.** Garchomp leads the offense. In doubles, pair it with Gyarados: Gyarados can stay in beside Earthquake, and Garchomp can switch into Electric attacks aimed at Gyarados.
+
+<CardGrid>
+  <LinkCard title="Progression" description="Gym by gym: what to grab, what to bring, tick it off as you go." href="/pokemon-unbound/progression/" />
+  <LinkCard title="Team & movesets" description="Target moves for each Pokémon and where to get them." href="/pokemon-unbound/team/" />
+  <LinkCard title="Type matchups" description="Who's weak and who can switch in, for every attack type." href="/pokemon-unbound/matchups/" />
+</CardGrid>
+
+## The team
+
+<TeamTable team={team} teamPage="/pokemon-unbound/team/" />
+
+## Early stand-ins
+
+| Stand-in | Use until | How to get |
+| --- | --- | --- |
+| Litleo | Route 5 (swap to Houndour) | Gift: beat every Route 2 trainer, then return to the challenge giver with an open party slot. Use it for the first gym. |
+| Makuhita | Route 9 (swap to Breloom) | Icicle Cave. |
+
+## External references
+
+- [TM and HM pickup locations](https://unboundwiki.com/tms-hms/) (Unbound Wiki)
+- [Type strengths, weaknesses and immunities](https://pokemondb.net/type) (Pokémon Database)
+- [Community guide directory and Pokémon location sheets](https://www.reddit.com/r/PokemonUnbound/comments/1h682yg/) (r/PokemonUnbound)

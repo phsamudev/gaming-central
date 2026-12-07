@@ -1,0 +1,7 @@
+---
+// A colored Pokémon type chip. Usage in MDX: <Type t="Ice" />
+import type { PokemonType } from "../../data/pokemon-types";
+interface Props { t: PokemonType; }
+const { t } = Astro.props;
+---
+<span class="type-chip" data-type={t}>{t}</span>

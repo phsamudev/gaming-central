@@ -1,0 +1,123 @@
+/* Site-wide additions on top of Starlight's theme. Uses Starlight's color variables so both themes work. */
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; margin-block: 1rem; }
+.sl-markdown-content .table-wrap table { display: table; width: 100%; margin: 0; }
+.sl-markdown-content :is(.team-table, .moves, .matchups) :is(th, td) { vertical-align: top; }
+.sl-markdown-content :is(.team-table, .moves, .matchups) th[scope="row"] { white-space: nowrap; }
+.type-row { display: inline-flex; flex-wrap: wrap; gap: .25rem; }
+
+/* ---------- Pokémon type chips (standard type colors; dark text unless the color is dark) ---------- */
+.type-chip {
+  display: inline-block;
+  min-width: 4.6em;
+  padding: .05rem .45rem;
+  border-radius: .35rem;
+  background: var(--type, var(--sl-color-gray-5));
+  color: #161616;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+[data-type="Normal"]   { --type: #a8a77a; }
+[data-type="Fire"]     { --type: #ee8130; }
+[data-type="Water"]    { --type: #6390f0; }
+[data-type="Electric"] { --type: #f7d02c; }
+[data-type="Grass"]    { --type: #7ac74c; }
+[data-type="Ice"]      { --type: #96d9d6; }
+[data-type="Fighting"] { --type: #c22e28; color: #fff; }
+[data-type="Poison"]   { --type: #a33ea1; color: #fff; }
+[data-type="Ground"]   { --type: #e2bf65; }
+[data-type="Flying"]   { --type: #a98ff3; }
+[data-type="Psychic"]  { --type: #f95587; }
+[data-type="Bug"]      { --type: #a6b91a; }
+[data-type="Rock"]     { --type: #b6a136; }
+[data-type="Ghost"]    { --type: #735797; color: #fff; }
+[data-type="Dragon"]   { --type: #6f35fc; color: #fff; }
+[data-type="Dark"]     { --type: #705746; color: #fff; }
+[data-type="Steel"]    { --type: #b7b7ce; }
+[data-type="Fairy"]    { --type: #d685ad; }
+
+/* ---------- Movesets ---------- */
+.member-meta { margin-block-end: .25rem; }
+.moves .move-name { display: block; font-weight: 700; }
+.moves .move-meta { display: flex; gap: .4rem; align-items: center; margin-block-start: .3rem; }
+.moves .category { color: var(--sl-color-gray-3); font-size: .75rem; font-weight: 500; }
+.sl-markdown-content .moves td p { margin: 0; }
+.sl-markdown-content .moves td p + p { margin-block-start: .25rem; }
+.moves .why { font-weight: 600; }
+.moves .meanwhile { color: var(--sl-color-gray-3); }
+.unlock {
+  display: inline-block;
+  margin-block-start: .35rem;
+  padding: 0 .5rem;
+  border: 1px solid var(--sl-color-accent);
+  border-radius: 99px;
+  font-size: .75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sl-markdown-content .early { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+
+/* ---------- Matchups ---------- */
+.matchups .hit { display: inline-block; margin: 0 .6rem .15rem 0; white-space: nowrap; }
+.matchups .hit b { padding: 0 .3rem; border-radius: .3rem; font-size: .8rem; }
+.matchups .weak b { background: var(--sl-color-red-low); color: var(--sl-color-red-high); }
+.matchups .resist b { background: var(--sl-color-green-low); color: var(--sl-color-green-high); }
+.matchups .none { color: var(--sl-color-gray-4); }
+.matchups tr.danger > th { box-shadow: inset 3px 0 var(--sl-color-red); }
+
+/* ---------- Checklists ---------- */
+.check {
+  display: flex;
+  gap: .65rem;
+  align-items: flex-start;
+  padding: .55rem .75rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.sl-markdown-content .check { margin-block: .4rem 0; }
+.check:hover { border-color: var(--sl-color-gray-4); }
+.check input { flex: none; width: 1.15rem; height: 1.15rem; margin-block-start: .2rem; accent-color: var(--sl-color-accent); cursor: pointer; }
+.check-body > :first-child { margin-block-start: 0; }
+.check-body > :last-child { margin-block-end: 0; }
+.check:has(input:checked) { background: var(--sl-color-gray-6); }
+.check:has(input:checked) .check-body { color: var(--sl-color-gray-3); text-decoration: line-through; text-decoration-color: var(--sl-color-gray-4); }
+
+.progress {
+  position: sticky;
+  top: calc(var(--sl-nav-height) + .5rem);
+  z-index: 2;
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  padding: .5rem .75rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: .5rem;
+  background: var(--sl-color-bg);
+}
+.progress-text { flex: none; font-size: var(--sl-text-sm); font-weight: 600; }
+.progress-track { flex: 1; height: .4rem; border-radius: 99px; background: var(--sl-color-gray-6); overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: var(--sl-color-accent); transition: width .2s; }
+.progress-reset { flex: none; padding: .15rem .6rem; border: 1px solid var(--sl-color-hairline); border-radius: .35rem; background: none; color: var(--sl-color-gray-2); font: inherit; font-size: var(--sl-text-xs); cursor: pointer; }
+.progress-reset:hover { color: var(--sl-color-white); border-color: var(--sl-color-gray-4); }
+
+/* ---------- Gym headers ---------- */
+.sl-markdown-content .gym-field { margin-block-start: .25rem; color: var(--sl-color-gray-2); }
+
+/* ---------- Narrow screens: stack table rows into cards ---------- */
+.team-table .type-row { flex-wrap: nowrap; }
+@media (max-width: 40rem) {
+  .sl-markdown-content :is(.moves, .team-table) :is(tbody, tr, th, td) { display: block; }
+  .sl-markdown-content :is(.moves, .team-table) thead { display: none; }
+  .sl-markdown-content :is(.moves, .team-table) tr { padding-block: .6rem; border-top: 1px solid var(--sl-color-hairline); }
+  .sl-markdown-content :is(.moves, .team-table) :is(th, td) { border: 0; padding: .15rem 0; }
+  .moves .move-name { display: inline; margin-inline-end: .5rem; }
+  .moves .move-meta { display: inline-flex; margin: 0; }
+  .sl-markdown-content .matchups :is(th, td) { padding-inline: .35rem; }
+  .matchups .hit { display: block; }
+}

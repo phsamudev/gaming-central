@@ -1,0 +1,27 @@
+---
+// Progress bar for every <Check> on the page, with a reset button.
+---
+<div class="progress" data-progress>
+  <div class="progress-text"><span data-progress-count>0 / 0</span> done</div>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress-fill></div></div>
+  <button type="button" class="progress-reset" data-progress-reset>Reset</button>
+</div>
+
+<script>
+  const count = document.querySelector<HTMLElement>("[data-progress-count]");
+  const fill = document.querySelector<HTMLElement>("[data-progress-fill]");
+  const reset = document.querySelector<HTMLButtonElement>("[data-progress-reset]");
+
+  function update() {
+    const boxes = [...document.querySelectorAll<HTMLInputElement>("input[data-check]")];
+    const done = boxes.filter((b) => b.checked).length;
+    if (count) count.textContent = `${done} / ${boxes.length}`;
+    if (fill) fill.style.width = boxes.length ? `${(done / boxes.length) * 100}%` : "0";
+  }
+
+  document.addEventListener("checklist-change", update);
+  reset?.addEventListener("click", () => {
+    if (confirm("Clear every checkbox on this page?")) document.dispatchEvent(new CustomEvent("checklist-reset"));
+  });
+  update();
+</script>

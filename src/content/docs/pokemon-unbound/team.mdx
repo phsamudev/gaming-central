@@ -1,0 +1,35 @@
+---
+title: Team & movesets
+description: Four target moves for each team member on Difficult, and how to get them.
+---
+
+import Moveset from "../../../components/pokemon/Moveset.astro";
+import { team } from "../../../data/pokemon-unbound";
+
+export const member = (id) => team.find((m) => m.id === id);
+
+Each badge links to the point in [Progression](/pokemon-unbound/progression/) where the move becomes available.
+
+## Garchomp
+
+<Moveset member={member("garchomp")} />
+
+## Gyarados
+
+<Moveset member={member("gyarados")} />
+
+## Mega Gardevoir
+
+<Moveset member={member("mega-gardevoir")} />
+
+## Magnezone
+
+<Moveset member={member("magnezone")} />
+
+## Houndoom
+
+<Moveset member={member("houndoom")} />
+
+## Breloom
+
+<Moveset member={member("breloom")} />

@@ -1,0 +1,33 @@
+---
+// One team member's target moveset. Render under an MDX heading so it appears in the page TOC.
+import Type from "./Type.astro";
+import type { Member } from "../../data/pokemon-unbound";
+interface Props { member: Member; }
+const { member: m } = Astro.props;
+---
+<div class="member">
+  <p class="member-meta"><span class="type-row">{m.types.map((t) => <Type t={t} />)}</span></p>
+  <p>{m.role}</p>
+  <div class="table-wrap">
+    <table class="moves">
+      <thead><tr><th scope="col">Move</th><th scope="col">How to get</th></tr></thead>
+      <tbody>
+        {m.moves.map((mv) => (
+          <tr>
+            <th scope="row">
+              <span class="move-name">{mv.name}</span>
+              <span class="move-meta"><Type t={mv.type} /> <span class="category">{mv.category}</span></span>
+            </th>
+            <td>
+              <p class="why">{mv.why}</p>
+              <p>{mv.how}{mv.meanwhile && <> <span class="meanwhile">Until then: {mv.meanwhile}</span></>}</p>
+              {mv.unlock && <a class="unlock" href={mv.unlock.href}>{mv.unlock.label}</a>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="early"><strong>Early game:</strong> {m.earlyMoves}</p>
+  {m.alternative && <p class="early"><strong>Alternative:</strong> {m.alternative}</p>}
+</div>

@@ -1,0 +1,21 @@
+---
+// Compact roster: name, typing, and how to get each member. Links to the Team page.
+import Type from "./Type.astro";
+import type { Member } from "../../data/pokemon-unbound";
+interface Props { team: Member[]; teamPage: string; }
+const { team, teamPage } = Astro.props;
+---
+<div class="table-wrap">
+  <table class="team-table">
+    <thead><tr><th scope="col">Pokémon</th><th scope="col">Type</th><th scope="col">How to get</th></tr></thead>
+    <tbody>
+      {team.map((m) => (
+        <tr>
+          <th scope="row"><a href={`${teamPage}#${m.id}`}>{m.name}</a></th>
+          <td><span class="type-row">{m.types.map((t) => <Type t={t} />)}</span></td>
+          <td>{m.obtain}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

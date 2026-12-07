@@ -1,0 +1,30 @@
+---
+// For every attacking type: which teammates are weak, which resist. Computed at build time.
+import Type from "./Type.astro";
+import { types, effectiveness, formatMultiplier } from "../../data/pokemon-types";
+import type { Member } from "../../data/pokemon-unbound";
+interface Props { team: Member[]; inverse?: boolean; }
+const { team, inverse = false } = Astro.props;
+const rows = types.map((attack) => {
+  const hits = team.map((m) => ({ name: m.name, x: effectiveness(attack, m.types, inverse) }));
+  return {
+    attack,
+    weak: hits.filter((h) => h.x > 1).sort((a, b) => b.x - a.x),
+    resist: hits.filter((h) => h.x < 1).sort((a, b) => a.x - b.x),
+  };
+});
+---
+<div class="table-wrap">
+  <table class="matchups">
+    <thead><tr><th scope="col">Incoming</th><th scope="col">Weak</th><th scope="col">Safe switch-ins</th></tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class={r.weak.length >= 2 && r.resist.length === 0 ? "danger" : undefined}>
+          <th scope="row"><Type t={r.attack} /></th>
+          <td>{r.weak.length ? r.weak.map((h) => <span class="hit weak">{h.name} <b>{formatMultiplier(h.x)}</b></span>) : <span class="none">—</span>}</td>
+          <td>{r.resist.length ? r.resist.map((h) => <span class="hit resist">{h.name} <b>{formatMultiplier(h.x)}</b></span>) : <span class="none">none</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
