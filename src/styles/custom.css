@@ -121,3 +121,13 @@
   .sl-markdown-content .matchups :is(th, td) { padding-inline: .35rem; }
   .matchups .hit { display: block; }
 }
+
+/* "Optional" label above a walkthrough area's side checklist. */
+.sl-markdown-content .side-label {
+  margin-block: 1rem 0;
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+}

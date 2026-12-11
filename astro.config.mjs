@@ -37,7 +37,14 @@ export default defineConfig({
               items: [
                 { label: "Overview", link: "/pokemon-heartgold/" },
                 { label: "Team & movesets", link: "/pokemon-heartgold/team/" },
-                { label: "Progression", link: "/pokemon-heartgold/progression/" },
+                {
+                  label: "Walkthrough",
+                  items: [
+                    { label: "Johto", link: "/pokemon-heartgold/walkthrough/johto/" },
+                    { label: "Kanto", link: "/pokemon-heartgold/walkthrough/kanto/" },
+                    { label: "Postgame", link: "/pokemon-heartgold/walkthrough/postgame/" },
+                  ],
+                },
               ],
             },
           ],
