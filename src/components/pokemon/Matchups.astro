@@ -2,7 +2,7 @@
 // For every attacking type: which teammates are weak, which resist. Computed at build time.
 import Type from "./Type.astro";
 import { types, effectiveness, formatMultiplier } from "../../data/pokemon-types";
-import type { Member } from "../../data/pokemon-unbound";
+import type { Member } from "../../data/pokemon-team";
 interface Props { team: Member[]; inverse?: boolean; }
 const { team, inverse = false } = Astro.props;
 const rows = types.map((attack) => {

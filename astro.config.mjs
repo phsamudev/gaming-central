@@ -30,6 +30,16 @@ export default defineConfig({
                 { label: "Type matchups", link: "/pokemon-unbound/matchups/" },
               ],
             },
+            {
+              label: "Pokémon HeartGold",
+              link: "/pokemon-heartgold/",
+              icon: "star",
+              items: [
+                { label: "Overview", link: "/pokemon-heartgold/" },
+                { label: "Team & movesets", link: "/pokemon-heartgold/team/" },
+                { label: "Progression", link: "/pokemon-heartgold/progression/" },
+              ],
+            },
           ],
           { exclude: ["/"] },
         ),

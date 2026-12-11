@@ -1,0 +1,38 @@
+---
+title: Team & movesets
+description: Where to catch each team member, its target moves, and how to teach each one.
+---
+
+import Moveset from "../../../components/pokemon/Moveset.astro";
+import TeamTable from "../../../components/pokemon/TeamTable.astro";
+import { team } from "../../../data/pokemon-heartgold";
+
+export const member = (id) => team.find((m) => m.id === id);
+
+Listed in the order they join. Badges link to the point in [Progression](/pokemon-heartgold/progression/) where a move opens up.
+
+<TeamTable team={team} teamPage="/pokemon-heartgold/team/" />
+
+## Feraligatr
+
+<Moveset member={member("feraligatr")} />
+
+## Ampharos
+
+<Moveset member={member("ampharos")} />
+
+## Heracross
+
+<Moveset member={member("heracross")} />
+
+## Espeon
+
+<Moveset member={member("espeon")} />
+
+## Ho-Oh
+
+<Moveset member={member("ho-oh")} />
+
+## Donphan
+
+<Moveset member={member("donphan")} />

@@ -1,32 +1,8 @@
 // Pokémon Unbound (Difficult) — the chosen story team.
 // Used by the Overview, Team & movesets, and Type matchups pages.
-import type { PokemonType } from "./pokemon-types";
+import type { Member } from "./pokemon-team";
 
 const progression = "/pokemon-unbound/progression/";
-
-export interface Move {
-  name: string;
-  type: PokemonType;
-  category: "Physical" | "Special" | "Status";
-  why: string;
-  /** How to get the move. */
-  how: string;
-  /** Earlier move to use until this one is available. */
-  meanwhile?: string;
-  /** The progression section where the move becomes available. */
-  unlock?: { label: string; href: string };
-}
-
-export interface Member {
-  id: string;
-  name: string;
-  types: [PokemonType, PokemonType];
-  role: string;
-  obtain: string;
-  earlyMoves: string;
-  moves: Move[];
-  alternative?: string;
-}
 
 export const team: Member[] = [
   {

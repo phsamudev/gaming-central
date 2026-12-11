@@ -1,7 +1,7 @@
 ---
 // Compact roster: name, typing, and how to get each member. Links to the Team page.
 import Type from "./Type.astro";
-import type { Member } from "../../data/pokemon-unbound";
+import type { Member } from "../../data/pokemon-team";
 import { withBase } from "../../utils/with-base";
 interface Props { team: Member[]; teamPage: string; }
 const { team, teamPage } = Astro.props;
