@@ -47,6 +47,23 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              label: "Zelda: Skyward Sword HD",
+              link: "/skyward-sword-hd/",
+              icon: "star",
+              items: [
+                { label: "Overview", link: "/skyward-sword-hd/" },
+                {
+                  label: "Walkthrough",
+                  items: [
+                    { label: "Finding Zelda", link: "/skyward-sword-hd/walkthrough/finding-zelda/" },
+                    { label: "The Sacred Flames", link: "/skyward-sword-hd/walkthrough/sacred-flames/" },
+                    { label: "Song of the Hero", link: "/skyward-sword-hd/walkthrough/song-of-the-hero/" },
+                  ],
+                },
+                { label: "Collectibles", link: "/skyward-sword-hd/collectibles/" },
+              ],
+            },
           ],
           { exclude: ["/"] },
         ),
