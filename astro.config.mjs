@@ -37,6 +37,7 @@ export default defineConfig({
               items: [
                 { label: "Overview", link: "/pokemon-heartgold/" },
                 { label: "Team & movesets", link: "/pokemon-heartgold/team/" },
+                { label: "Battle lookup", link: "/pokemon-heartgold/lookup/" },
                 {
                   label: "Walkthrough",
                   items: [

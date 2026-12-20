@@ -5,6 +5,8 @@ export interface Move {
   name: string;
   type: PokemonType;
   category: "Physical" | "Special" | "Status";
+  /** Base power, for damaging moves. Used to rank attackers in the battle lookup. */
+  power?: number;
   why: string;
   /** How to get the move. */
   how: string;

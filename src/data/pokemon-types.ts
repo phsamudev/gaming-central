@@ -29,8 +29,10 @@ const chart: Record<PokemonType, [string, string, string]> = {
   Fairy:    ["Fighting Dragon Dark", "Fire Poison Steel", ""],
 };
 
-/** Damage multiplier of one attacking type against one defending type. Inverse battles flip the chart. */
-function single(attack: PokemonType, defense: PokemonType, inverse: boolean): number {
+/** Damage multiplier of one attacking type against one defending type. Inverse battles flip the chart.
+ *  gen4: the Generation 2–5 chart, where Steel also resists Ghost and Dark (and there is no Fairy type). */
+function single(attack: PokemonType, defense: PokemonType, inverse: boolean, gen4 = false): number {
+  if (gen4 && defense === "Steel" && (attack === "Ghost" || attack === "Dark")) return inverse ? 2 : 0.5;
   const [weak, resist, immune] = chart[attack].map((list) => list.split(" "));
   if (immune.includes(defense)) return inverse ? 2 : 0;
   if (weak.includes(defense)) return inverse ? 0.5 : 2;
@@ -38,9 +40,12 @@ function single(attack: PokemonType, defense: PokemonType, inverse: boolean): nu
   return 1;
 }
 
-export function effectiveness(attack: PokemonType, defense: readonly PokemonType[], inverse = false): number {
-  return defense.reduce((total, type) => total * single(attack, type, inverse), 1);
+export function effectiveness(attack: PokemonType, defense: readonly PokemonType[], inverse = false, gen4 = false): number {
+  return defense.reduce((total, type) => total * single(attack, type, inverse, gen4), 1);
 }
+
+/** Types that exist in Generations 2–5 (no Fairy). */
+export const gen4Types = types.filter((t) => t !== "Fairy");
 
 export function formatMultiplier(value: number): string {
   if (value === 0.25) return "¼×";

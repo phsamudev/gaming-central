@@ -1,0 +1,178 @@
+---
+// Battle lookup for Gen 4 games: type a Pokémon, see its types, abilities, stats and weaknesses,
+// and the team ranked by estimated damage with the best move for each member. Runs in the browser.
+import type { Member } from "../../data/pokemon-team";
+import { dex } from "../../data/pokemon-gen4-dex";
+import { withBase } from "../../utils/with-base";
+interface Props { team: Member[]; teamPage: string; }
+const { team, teamPage } = Astro.props;
+
+// Only what the browser needs: each member's types, base stats and damaging moves.
+const roster = team.map((m) => {
+  const entry = dex.find((d) => d.name === m.name);
+  if (!entry) throw new Error(`BattleLookup: ${m.name} is not in the Gen 4 dex`);
+  return {
+    id: m.id,
+    name: m.name,
+    href: withBase(`${teamPage}#${m.id}`),
+    types: m.types,
+    stats: entry.stats,
+    moves: m.moves
+      .filter((mv) => mv.category !== "Status" && mv.power)
+      .map((mv) => ({ name: mv.name, type: mv.type, category: mv.category, power: mv.power })),
+  };
+});
+---
+<div class="lookup" data-lookup data-team={JSON.stringify(roster)}>
+  <label class="lookup-label" for="lookup-input">Opponent</label>
+  <div class="lookup-field">
+    <input id="lookup-input" type="search" list="lookup-names" placeholder="Start typing, e.g. Zubat" autocomplete="off" spellcheck="false" />
+    <datalist id="lookup-names">
+      {dex.map((d) => <option value={d.name} />)}
+    </datalist>
+  </div>
+  <p class="lookup-hint" data-lookup-hint>Pick a Pokémon from the suggestions.</p>
+  <div data-lookup-result hidden></div>
+</div>
+
+<script>
+  import { dex, type DexEntry } from "../../data/pokemon-gen4-dex";
+  import { effectiveness, formatMultiplier, gen4Types, type PokemonType } from "../../data/pokemon-types";
+
+  interface RosterMove { name: string; type: PokemonType; category: "Physical" | "Special"; power: number; }
+  interface RosterMember { id: string; name: string; href: string; types: PokemonType[]; stats: number[]; moves: RosterMove[]; }
+
+  const root = document.querySelector<HTMLElement>("[data-lookup]")!;
+  const input = root.querySelector<HTMLInputElement>("input")!;
+  const hint = root.querySelector<HTMLElement>("[data-lookup-hint]")!;
+  const result = root.querySelector<HTMLElement>("[data-lookup-result]")!;
+  const team: RosterMember[] = JSON.parse(root.dataset.team!);
+  const byName = new Map(dex.map((d) => [d.name.toLowerCase(), d]));
+  const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const bySlug = new Map(dex.map((d) => [slug(d.name), d]));
+
+  // Abilities that change how much damage a type does to the holder (Gen 4 behaviour).
+  const abilityMods: Record<string, Partial<Record<PokemonType, number>>> = {
+    "Levitate": { Ground: 0 },
+    "Flash Fire": { Fire: 0 },
+    "Volt Absorb": { Electric: 0 },
+    "Motor Drive": { Electric: 0 },
+    "Water Absorb": { Water: 0 },
+    "Dry Skin": { Water: 0, Fire: 1.25 },
+    "Thick Fat": { Fire: 0.5, Ice: 0.5 },
+    "Heatproof": { Fire: 0.5 },
+  };
+
+  /** Ability effect on an attack type: certain if every possible ability agrees, otherwise a caveat. */
+  function abilityEffect(foe: DexEntry, type: PokemonType): { mod: number; maybe?: string } {
+    const mods = foe.abilities.map((a) => abilityMods[a]?.[type] ?? 1);
+    if (mods.every((m) => m === mods[0])) return { mod: mods[0] };
+    const i = mods.findIndex((m) => m !== 1);
+    return { mod: 1, maybe: foe.abilities[i] };
+  }
+
+  /** Final multiplier of an attack type against the opponent, counting type chart and ability. */
+  function hit(foe: DexEntry, type: PokemonType): { x: number; maybe?: string } {
+    const base = effectiveness(type, foe.types, false, true);
+    const ability = abilityEffect(foe, type);
+    // Wonder Guard (Shedinja): only super-effective hits land.
+    if (foe.abilities.length === 1 && foe.abilities[0] === "Wonder Guard" && base <= 1) return { x: 0 };
+    return { x: base * ability.mod, maybe: ability.maybe };
+  }
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const chip = (t: string) => `<span class="type-chip" data-type="${t}">${t}</span>`;
+  const statNames = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"];
+
+  function defenceGroups(foe: DexEntry) {
+    const groups = new Map<number, PokemonType[]>();
+    for (const t of gen4Types) {
+      const { x } = hit(foe, t);
+      if (x === 1) continue;
+      groups.set(x, [...(groups.get(x) ?? []), t]);
+    }
+    return [...groups.entries()].sort((a, b) => b[0] - a[0]);
+  }
+
+  function rankTeam(foe: DexEntry) {
+    return team.map((m) => {
+      const options = m.moves.map((mv) => {
+        const { x, maybe } = hit(foe, mv.type);
+        const stab = m.types.includes(mv.type) ? 1.5 : 1;
+        const [atk, def] = mv.category === "Physical" ? [m.stats[1], foe.stats[2]] : [m.stats[3], foe.stats[4]];
+        return { mv, x, maybe, score: mv.power * stab * x * (atk / def) };
+      }).sort((a, b) => b.score - a.score);
+      // Worst hit this member takes from the opponent's own types (same-type attacks).
+      const incoming = Math.max(...foe.types.map((t) => effectiveness(t, m.types, false, true)));
+      const threat = foe.types.filter((t) => effectiveness(t, m.types, false, true) === incoming);
+      return { m, best: options[0], incoming, threat };
+    }).sort((a, b) => b.best.score - a.best.score || a.incoming - b.incoming);
+  }
+
+  function render(foe: DexEntry) {
+    const groups = defenceGroups(foe);
+    const strong = gen4Types.filter((t) => foe.types.some((own) => effectiveness(own, [t], false, true) > 1));
+    const ranked = rankTeam(foe);
+    const top = ranked[0].best.score;
+    const total = foe.stats.reduce((a, b) => a + b, 0);
+    const notes = gen4Types.flatMap((t) => {
+      const e = abilityEffect(foe, t);
+      return e.maybe ? [`${chip(t)} attacks may be blocked or weakened if it has <strong>${esc(e.maybe)}</strong>.`] : [];
+    });
+
+    result.innerHTML = `
+      <section class="lookup-card">
+        <h2 class="lookup-title">#${String(foe.dex).padStart(3, "0")} ${esc(foe.name)}</h2>
+        <p class="type-row">${foe.types.map(chip).join(" ")}</p>
+        <p class="lookup-abilities"><strong>Ability:</strong> ${foe.abilities.map(esc).join(" or ")}</p>
+        <div class="lookup-stats">
+          ${foe.stats.map((v, i) => `<span class="stat"><b>${statNames[i]}</b> ${v}</span>`).join("")}
+          <span class="stat stat-total"><b>Total</b> ${total}</span>
+        </div>
+      </section>
+
+      <h3>Takes from attacks</h3>
+      <div class="table-wrap"><table class="lookup-defence"><tbody>
+        ${groups.map(([x, ts]) => `<tr class="${x > 1 ? "weak" : "resist"}"><th scope="row">${formatMultiplier(x)}</th><td><span class="type-row">${ts.map(chip).join(" ")}</span></td></tr>`).join("")}
+      </tbody></table></div>
+      ${notes.length ? `<p class="lookup-note">${notes.join("<br>")}</p>` : ""}
+
+      <h3>Its types are strong against</h3>
+      <p class="type-row">${strong.length ? strong.map(chip).join(" ") : "Nothing super effectively."}</p>
+
+      <h3>Your team against it</h3>
+      <ol class="lookup-ranking">
+        ${ranked.map(({ m, best, incoming, threat }) => `
+          <li class="${best.x === 0 ? "useless" : ""}">
+            <div class="rank-head">
+              <a href="${m.href}">${esc(m.name)}</a>
+              <span class="rank-bar" aria-hidden="true"><span style="width:${top ? Math.max(4, (best.score / top) * 100) : 0}%"></span></span>
+            </div>
+            <p class="rank-move"><strong>${esc(best.mv.name)}</strong> ${chip(best.mv.type)} <span class="mult ${best.x > 1 ? "good" : best.x < 1 ? "bad" : ""}">${formatMultiplier(best.x)}</span>${best.maybe ? ` <span class="maybe">unless ${esc(best.maybe)}</span>` : ""}</p>
+            <p class="rank-risk ${incoming > 1 ? "bad" : incoming < 1 ? "good" : ""}">${incoming > 1 ? `Weak to its ${threat.map(chip).join(" ")} attacks (${formatMultiplier(incoming)})` : incoming < 1 ? `Resists its own-type attacks (${formatMultiplier(incoming)})` : "Takes neutral damage from its own-type attacks"}</p>
+          </li>`).join("")}
+      </ol>`;
+    result.hidden = false;
+    hint.hidden = true;
+  }
+
+  function show(value: string, updateHash: boolean) {
+    const foe = byName.get(value.trim().toLowerCase());
+    if (!foe) return;
+    render(foe);
+    if (updateHash) history.replaceState(null, "", `#${slug(foe.name)}`);
+  }
+
+  input.addEventListener("input", () => show(input.value, true));
+  input.addEventListener("change", () => show(input.value, true));
+  input.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    // Enter picks the first name that starts with what was typed.
+    const q = input.value.trim().toLowerCase();
+    const match = dex.find((d) => d.name.toLowerCase() === q) ?? dex.find((d) => d.name.toLowerCase().startsWith(q));
+    if (q && match) { input.value = match.name; show(match.name, true); }
+  });
+
+  const fromHash = bySlug.get(location.hash.slice(1));
+  if (fromHash) { input.value = fromHash.name; render(fromHash); }
+</script>

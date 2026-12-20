@@ -1,0 +1,19 @@
+---
+title: Battle lookup
+description: Type an opponent to see its types, weaknesses and stats, and which team member and move to use against it.
+tableOfContents: false
+---
+
+import BattleLookup from "../../../components/pokemon/BattleLookup.astro";
+import { team } from "../../../data/pokemon-heartgold";
+
+<BattleLookup team={team} teamPage="/pokemon-heartgold/team/" />
+
+## How the ranking works
+
+Each team member's best move scores **power × same-type bonus (1.5×) × type effectiveness × the attacker's Attack or Sp. Atk ÷ the opponent's Defense or Sp. Def**, using base stats. Members are sorted by that score. Levels, natures, items and stat changes aren't counted, so treat it as a guide.
+
+- Only the target moves from [Team & movesets](/pokemon-heartgold/team/) are considered. Early on, your Pokémon may not know them yet.
+- The risk line uses the opponent's own types. Its actual moveset may differ.
+- Types, abilities and stats are the Generation 4 values, from [PokeAPI](https://github.com/PokeAPI/pokeapi) data. The type chart is the Gen 4 one: no Fairy type, and Steel resists Ghost and Dark.
+- Abilities that block or soften a type (Levitate, Flash Fire, Volt Absorb, Water Absorb and others) count when the Pokémon always has them. If it only might, the move is flagged.

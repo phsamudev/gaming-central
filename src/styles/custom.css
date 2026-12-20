@@ -131,3 +131,40 @@
   text-transform: uppercase;
   color: var(--sl-color-gray-3);
 }
+
+/* Battle lookup */
+.lookup-label { display: block; font-weight: 600; }
+.lookup-field input {
+  width: 100%;
+  margin-block-start: .35rem;
+  padding: .6rem .75rem;
+  font: inherit;
+  color: var(--sl-color-white);
+  background: var(--sl-color-black);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: .5rem;
+}
+.lookup-field input:focus { outline: 2px solid var(--sl-color-accent); outline-offset: 1px; }
+.sl-markdown-content .lookup-hint { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+.lookup-card { margin-block-start: 1rem; padding: .9rem 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: .5rem; }
+.sl-markdown-content .lookup-card > * { margin-block: .4rem 0; }
+.sl-markdown-content .lookup-title { margin-block-start: 0; font-size: var(--sl-text-h3); }
+.lookup-stats { display: flex; flex-wrap: wrap; gap: .35rem; }
+.lookup-stats .stat { padding: .1rem .45rem; font-size: var(--sl-text-sm); background: var(--sl-color-gray-6); border-radius: .3rem; }
+.lookup-stats .stat-total { background: none; border: 1px solid var(--sl-color-gray-5); }
+.lookup-defence th { width: 3.5rem; }
+.lookup-defence tr.weak th { color: var(--sl-color-red-high, #f87171); }
+.lookup-defence tr.resist th { color: var(--sl-color-green-high, #4ade80); }
+.sl-markdown-content .lookup-note { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+.lookup-ranking { padding-inline-start: 1.4rem; }
+.lookup-ranking li { padding-block: .5rem; border-block-end: 1px solid var(--sl-color-gray-6); }
+.lookup-ranking li.useless { opacity: .6; }
+.sl-markdown-content .lookup-ranking p { margin-block: .25rem 0; }
+.rank-head { display: flex; align-items: center; gap: .75rem; font-weight: 600; }
+.rank-bar { flex: 1; height: .4rem; background: var(--sl-color-gray-6); border-radius: 1rem; overflow: hidden; }
+.rank-bar span { display: block; height: 100%; background: var(--sl-color-accent); }
+.mult { font-weight: 700; }
+.mult.good, .rank-risk.good { color: var(--sl-color-green-high, #4ade80); }
+.mult.bad, .rank-risk.bad { color: var(--sl-color-red-high, #f87171); }
+.rank-risk { font-size: var(--sl-text-sm); }
+.maybe { font-size: var(--sl-text-xs); color: var(--sl-color-orange-high, #fb923c); }
